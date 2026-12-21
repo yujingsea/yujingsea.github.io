@@ -26,11 +26,9 @@ jobs:
           node-version: '26.13.0'
       - run: npm install -g pnpm@12.25.1
       - run: pnpm install --frozen-lockfile
-      - uses: actions/configure-pages@v5
-        id: pages
-      - name: Build for the configured Pages URL
+      - name: Build static site
         env:
-          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+          PAGES_URL: https://yujingsea.github.io/
           ASTRO_TELEMETRY_DISABLED: '1'
         run: |
           node scripts/pages-config.mjs
