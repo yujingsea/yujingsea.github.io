@@ -1,6 +1,6 @@
 ---
 title: test
-draft: true
+draft: false
 published: 2026-12-21T17:48:00+08:00
 description: test-abs
 tags: []
