@@ -11,5 +11,13 @@ export default defineConfig({
       // `src/components/`, or point at them explicitly:
       // components: { "atoms/blog/PostCard": "./src/components/PostCard.astro" },
     }),
+    {
+      name: "blog-styles",
+      hooks: {
+        "astro:config:setup"({ injectScript }) {
+          injectScript("page-ssr", 'import "/src/styles/banner.css";');
+        },
+      },
+    },
   ],
 });

@@ -1,0 +1,11 @@
+#banner-wrapper [data-banner-home-copy] h1 {
+	font: var(--m3e-type-display-large);
+	font-weight: 700;
+}
+
+@media (max-width: 1023.98px) {
+	#banner-wrapper [data-banner-home-copy] h1 {
+		font: var(--m3e-type-display-small);
+		font-weight: 700;
+	}
+}
