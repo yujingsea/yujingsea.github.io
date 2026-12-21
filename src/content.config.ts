@@ -1,6 +1,11 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 import { postSchema, momentSchema, specSchema, seriesSchema } from "shirones/collections";
+
+// Pages CMS may quote ISO timestamps; Shirone expects Date objects.
+const postDate = z.union([z.date(), z.iso.date(), z.iso.datetime({ offset: true })])
+	.pipe(z.coerce.date());
 
 /**
  * Shirone content collections — inline schemas for full type safety and Astro
@@ -12,7 +17,10 @@ import { postSchema, momentSchema, specSchema, seriesSchema } from "shirones/col
  */
 const posts = defineCollection({
 	loader: glob({ base: "./shirones/content/posts", pattern: "**/*.{md,mdx}" }),
-	schema: postSchema,
+	schema: postSchema.extend({
+		published: postDate,
+		updated: postDate.optional(),
+	}),
 });
 
 const moments = defineCollection({
