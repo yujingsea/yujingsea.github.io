@@ -57,6 +57,17 @@ content:
         label: 正文
         type: rich-text
 
+  - name: about
+    label: 关于
+    type: file
+    path: shirones/content/spec/about.md
+    operations:
+      delete: false
+    fields:
+      - name: body
+        label: 正文
+        type: rich-text
+
 settings:
   content:
     merge: true
