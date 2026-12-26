@@ -10,42 +10,27 @@ import { withUserConfig } from "@/utils/config-overlay.ts";
  *   没有任何条目的分类会自动隐藏，因此可放心保留暂时用不到的分类）；
  * - disabledIds：可选被禁用的游戏 ID 列表；
  *
- * 注：游戏的具体清单数据（游戏名、开发商、封面、评分、时长、简评等）请在 `src/data/games.ts` 中维护。
+ * 注：游戏的具体清单数据（游戏名、开发商、封面、评分、时长、简评等）请在 `shirones/config/data/games.ts` 中维护。
  */
 export const gamesConfig: GamesConfig = withUserConfig("games", {
-	enable: false,
+	enable: true,
 	title: "$t:games",
 	description: "$t:gamesBanner",
 	categories: [
 		{
+			key: "action",
+			label: "动作冒险",
+			icon: "material-symbols:swords-outline-rounded",
+		},
+		{
 			key: "open-world",
-			label: "Open World",
+			label: "开放世界",
 			icon: "material-symbols:explore-outline-rounded",
-			description: "Open-world adventures",
 		},
 		{
 			key: "sandbox",
-			label: "Sandbox",
+			label: "沙盒",
 			icon: "material-symbols:widgets-rounded",
-			description: "Building, crafting & creative worlds",
-		},
-		{
-			key: "rpg",
-			label: "RPG",
-			icon: "material-symbols:shield-outline-rounded",
-			description: "Role-playing stories & builds",
-		},
-		{
-			key: "action",
-			label: "Action",
-			icon: "material-symbols:swords-outline-rounded",
-			description: "Action, fighting & shooters",
-		},
-		{
-			key: "casual",
-			label: "Casual",
-			icon: "material-symbols:extension-outline-rounded",
-			description: "Cozy, casual & party games",
 		},
 	],
 	// disabledIds: [],

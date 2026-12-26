@@ -57,6 +57,60 @@ content:
         label: 正文
         type: rich-text
 
+  - name: moments
+    label: 瞬间
+    type: collection
+    path: shirones/content/moments
+    filename: '{year}{month}{day}-{hour}{minute}{second}.md'
+    view:
+      primary: published
+      fields: [published, location, tags, draft]
+      sort: [published]
+      search: [body, location, tags]
+      default:
+        sort: published
+        order: desc
+    fields:
+      - name: published
+        label: 发布时间
+        type: date
+        required: true
+        options:
+          time: true
+          timezone: Asia/Shanghai
+          format: "yyyy-MM-dd'T'HH:mm:ssXXX"
+      - name: draft
+        label: 草稿
+        type: boolean
+        default: true
+        description: 取消勾选后保存即可发布。草稿仍会写入公开仓库。
+      - name: body
+        label: 正文
+        type: rich-text
+      - name: images
+        label: 配图
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: 图片
+            type: image
+            required: true
+          - name: alt
+            label: 图片说明
+            type: string
+      - name: location
+        label: 地点
+        type: string
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: pinned
+        label: 置顶
+        type: boolean
+        default: false
+
   - name: about
     label: 关于
     type: file

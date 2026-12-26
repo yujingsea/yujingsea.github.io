@@ -1,51 +1,89 @@
-/**
- * 游戏展示页数据源（纯内容）。
- * 页面展示与筛选规则由 src/config/gamesConfig.ts 控制。
- *
- * 封面支持三种写法：
- * - src/assets 相对路径（如本文件所用，走 Astro 图片管线自动优化为 webp/avif）；
- * - /public 绝对路径（如 "/assets/games/xxx.webp"，原样输出）；
- * - 远程 URL（https://…）。
- *
- * 注：以下为演示条目——评分 / 时长 / 状态是占位数值，请按自己的实际情况调整；
- * 封面取自各游戏官方商店页或官网主视觉。
- */
 import type { GameItem } from "@/types/gamesConfig";
 
+// Steam library artwork is hosted locally. Shirone requires a status; wishlist is the collection label.
 export const gamesData: GameItem[] = [
 	{
-		id: "nte-neverness-to-everness",
-		name: "NTE: Neverness to Everness",
-		developer: "Hotta Studio",
-		category: "open-world",
-		status: "playing",
-		cover: "assets/games/yihuan-hero.jpg",
-		icon: "material-symbols:explore-outline-rounded",
-		rating: 4.5,
-		hours: 86,
-		platform: "PC",
-		year: "2026",
-		tags: ["Open World", "Urban", "Supernatural"],
-		description:
-			"A supernatural urban open-world RPG. As an anomaly-user who senses the “waves” of people and anomalies, you join E.T.D Squad Six and investigate the city's paranormal events.",
-		link: "https://yh.wanmei.com/main.html",
-		featured: true,
+		id: "nightreign",
+		name: "艾尔登法环：黑夜君临",
+		developer: "FromSoftware",
+		category: "action",
+		status: "wishlist",
+		cover: "/images/games/nightreign.jpg",
+		year: "2025",
+		tags: ["多人合作", "生存"],
+		description: "在利姆维尔德搜集装备，赶在夜雨收拢前与队友会合，迎战第三夜的黑夜王。",
+		link: "https://store.steampowered.com/app/2622380/",
 	},
 	{
-		id: "minecraft",
-		name: "Minecraft",
-		developer: "Mojang Studios",
-		category: "sandbox",
-		status: "playing",
-		cover: "assets/games/minecraft-hero.jpg",
-		icon: "material-symbols:widgets-rounded",
-		rating: 5,
-		hours: 420,
-		platform: "PC",
+		id: "dragons-dogma-2",
+		name: "龙之信条2",
+		developer: "CAPCOM",
+		category: "open-world",
+		status: "wishlist",
+		cover: "/images/games/dragons-dogma-2.jpg",
+		year: "2024",
+		tags: ["动作角色扮演", "随从"],
+		description: "带着随从徒步穿越荒野，攀上巨兽的背脊，寻找夺走觉醒者心脏的龙。",
+		link: "https://store.steampowered.com/app/2054970/",
+	},
+	{
+		id: "skyrim",
+		name: "上古卷轴5：天际",
+		developer: "Bethesda Game Studios",
+		category: "open-world",
+		status: "wishlist",
+		cover: "/images/games/skyrim.jpg",
 		year: "2011",
-		tags: ["Sandbox", "Survival", "Building"],
-		description:
-			"A blocky sandbox where you mine, craft and build across procedurally generated worlds. Survive the night, or just keep building — alone or with friends.",
-		link: "https://www.minecraft.net/",
+		tags: ["角色扮演", "奇幻"],
+		description: "从海尔根逃出生天后，去雪漫追查巨龙的踪迹，或沿着小路走进一座古墓。",
+		link: "https://store.steampowered.com/app/72850/",
+	},
+	{
+		id: "witcher-3",
+		name: "巫师3：狂猎",
+		developer: "CD PROJEKT RED",
+		category: "open-world",
+		status: "wishlist",
+		cover: "/images/games/witcher-3.jpg",
+		year: "2015",
+		tags: ["角色扮演", "剧情选择"],
+		description: "跟随猎魔人杰洛特寻找希里。沿途接下的狩魔委托，往往比追踪怪物更难抉择。",
+		link: "https://store.steampowered.com/app/292030/",
+	},
+	{
+		id: "terraria",
+		name: "泰拉瑞亚",
+		developer: "Re-Logic",
+		category: "sandbox",
+		status: "wishlist",
+		cover: "/images/games/terraria.jpg",
+		year: "2011",
+		tags: ["建造", "生存探索"],
+		description: "从一把铜镐开始，向下挖通地底，向上搭起浮空小屋，再为下一场首领战布置场地。",
+		link: "https://store.steampowered.com/app/105600/",
+	},
+	{
+		id: "silksong",
+		name: "空洞骑士：丝之歌",
+		developer: "Team Cherry",
+		category: "action",
+		status: "wishlist",
+		cover: "/images/games/silksong.jpg",
+		year: "2025",
+		tags: ["银河恶魔城", "平台跳跃"],
+		description: "化身大黄蜂，用骨针与丝线穿过陷阱密布的洞穴，一路攀向王国顶端的城堡。",
+		link: "https://store.steampowered.com/app/1030300/",
+	},
+	{
+		id: "astlibra",
+		name: "神之天平",
+		developer: "KEIZO",
+		category: "action",
+		status: "wishlist",
+		cover: "/images/games/astlibra.jpg",
+		year: "2022",
+		tags: ["横版动作", "角色扮演"],
+		description: "在横版战斗中切换武器、施放凭依技，借天平的力量穿越时空，追寻失散的青梅竹马。",
+		link: "https://store.steampowered.com/app/1718570/",
 	},
 ];

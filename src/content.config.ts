@@ -25,7 +25,7 @@ const posts = defineCollection({
 
 const moments = defineCollection({
 	loader: glob({ base: "./shirones/content/moments", pattern: "**/*.md" }),
-	schema: momentSchema,
+	schema: momentSchema.extend({ published: postDate }),
 });
 
 const spec = defineCollection({

@@ -141,6 +141,9 @@ const defaultNavBarConfig: NavBarConfig = {
 	links: [
 		LinkPresets.Home,
 		LinkPresets.Archive,
+		LinkPresets.Moments,
+		LinkPresets.Games,
+		LinkPresets.Friends,
 		LinkPresets.About,
 	],
 };
