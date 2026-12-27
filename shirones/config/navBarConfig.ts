@@ -44,6 +44,14 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:archive-outline-rounded",
 		pageKey: "archive",
 	},
+	HexoArchive: {
+		name: "旧站回忆",
+		url: "/Blog-Hexo-Archive/",
+		icon: "material-symbols:history-rounded",
+		// Butterfly owns its document; bypass Shirone's Swup navigation.
+		external: true,
+		pageKey: "hexoArchive",
+	},
 	Friends: {
 		name: i18n(I18nKey.friends),
 		url: "/friends/",
@@ -144,6 +152,7 @@ const defaultNavBarConfig: NavBarConfig = {
 		LinkPresets.Moments,
 		LinkPresets.Games,
 		LinkPresets.Friends,
+		LinkPresets.HexoArchive,
 		LinkPresets.About,
 	],
 };
