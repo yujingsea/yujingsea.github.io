@@ -24,6 +24,14 @@ export const friendsData: FriendItem[] = [
 		siteurl: "https://betterz.cn/",
 		tags: ["生活", "游戏", "影视"],
 	},
+	{
+		id: 2,
+		title: "CharerChou",
+		imgurl: "/images/friends/charerchou.webp",
+		desc: "分享博客搭建、电脑和手机使用笔记。",
+		siteurl: "https://charerchou.github.io/",
+		tags: ["技术", "生活"],
+	},
 ];
 
 // 获取所有友情链接数据（稳定顺序，测试可复现）
